@@ -2,8 +2,8 @@
 // Anything left empty ('') is simply not shown, so nothing is ever invented.
 
 export const wedding = {
-  bride: { name: 'Soumya', parents: 'Vijay & Vandana', relation: 'Daughter of Vijay & Vandana' },
-  groom: { name: 'Tejas', parents: 'Ambadas & Megha', relation: 'Son of Ambadas & Megha' },
+  bride: { name: 'Soumya', photo: '/images/bride-parents.jpg', parents: 'Vijay & Vandana', relation: 'Daughter of Vijay & Vandana' },
+  groom: { name: 'Tejas', photo: '/images/groom-parents.jpg', parents: 'Ambadas & Aruna', relation: 'Son of Ambadas & Aruna' },
 
   // Wedding year. Drives the countdown,
   // weekdays and the calendar download. Set to '' to switch these off.
@@ -13,10 +13,10 @@ export const wedding = {
   // time: text shown on the card. startTime: 24h "HH:MM", used only for the countdown/calendar.
   // Leave time/startTime empty for any function whose time is not confirmed.
   events: [
-    { id: 'poshamma', name: 'Poshamma', day: 14, month: 2, kind: 'poshamma', tagline: 'A traditional family function', time: '', period: '', startTime: '' },
-    { id: 'sangeet', name: 'Sangeet', day: 19, month: 2, kind: 'sangeet', tagline: 'An evening of music and dance', time: '', period: '', startTime: '' },
-    { id: 'haldi', name: 'Haldi', day: 20, month: 2, kind: 'haldi', tagline: 'A ceremony of turmeric and blessings', time: '', period: 'Evening', startTime: '17:00' },
-    { id: 'wedding', name: 'Wedding', day: 22, month: 2, kind: 'wedding', tagline: 'The main wedding ceremony', time: '', period: '', startTime: '' }
+    { id: 'poshamma', name: 'Poshamma', day: 14, month: 2, kind: 'poshamma', image: '/images/events/poshamma.jpg', tagline: 'A traditional family function', time: '', period: '', startTime: '' },
+    { id: 'sangeet', name: 'Sangeet', day: 19, month: 2, kind: 'sangeet', image: '/images/events/sangeet.jpg', tagline: 'An evening of music and dance', time: '', period: '', startTime: '' },
+    { id: 'haldi', name: 'Haldi', day: 20, month: 2, kind: 'haldi', image: '/images/events/haldi.jpg', tagline: 'A ceremony of turmeric and blessings', time: '', period: 'Evening', startTime: '17:00' },
+    { id: 'wedding', name: 'Wedding', day: 22, month: 2, kind: 'wedding', image: '/images/events/wedding.jpg', tagline: 'The main wedding ceremony', time: '', period: '', startTime: '' }
   ],
   mainEventId: 'wedding',
   eventsNote: 'Timings for the remaining functions will be shared by the families.',
@@ -32,7 +32,7 @@ export const wedding = {
   },
 
   blessing: 'May our journey together be filled with love, laughter, understanding, and countless beautiful memories. With the blessings of our families, we begin a new chapter together.',
-  hiddenMessage: 'May every sunrise bring you a new reason to choose each other, and every evening remind you how lucky you are to walk through life together.',
+  hiddenMessage: 'Your love and blessings are the most precious gift we could ask for. Thank you for being part of the story that brings our two families together.',
   postWeddingMessage: 'The celebration has become a beautiful memory. Thank you for being part of our story.',
 
   musicPath: '/music/wedding.mp3',

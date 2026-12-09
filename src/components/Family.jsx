@@ -1,4 +1,22 @@
+import { useState } from 'react'
 import { Heart } from 'lucide-react'
+
+function FamilyCard({ role, person }) {
+  const [failed, setFailed] = useState(false)
+  const photo = person.photo && !failed ? person.photo : ''
+  return (
+    <article className={`family-card ${photo ? 'has-photo' : ''}`}>
+      {photo && (
+        <div className="family-photo">
+          <img src={photo} alt={`${person.name}’s parents, ${person.parents}`} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        </div>
+      )}
+      <p className="family-role">{role}</p>
+      <h3>{person.parents}</h3>
+      <p>Parents of <strong>{person.name}</strong></p>
+    </article>
+  )
+}
 
 export default function Family({ wedding }) {
   const { bride, groom } = wedding
@@ -9,17 +27,9 @@ export default function Family({ wedding }) {
         <p>With joy and gratitude, they welcome you to share in this celebration.</p>
       </div>
       <div className="family-grid" data-reveal>
-        <article className="family-card">
-          <p className="family-role">The groom’s family</p>
-          <h3>{groom.parents}</h3>
-          <p>Parents of <strong>{groom.name}</strong></p>
-        </article>
+        <FamilyCard role="The groom’s family" person={groom} />
         <div className="family-knot" aria-hidden="true"><Heart size={22} fill="currentColor" /></div>
-        <article className="family-card">
-          <p className="family-role">The bride’s family</p>
-          <h3>{bride.parents}</h3>
-          <p>Parents of <strong>{bride.name}</strong></p>
-        </article>
+        <FamilyCard role="The bride’s family" person={bride} />
       </div>
     </section>
   )

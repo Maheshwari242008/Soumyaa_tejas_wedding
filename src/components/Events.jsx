@@ -1,12 +1,22 @@
+import { useState } from 'react'
 import { EventIcon } from './Florals.jsx'
 import { eventWeekday, monthName } from '../lib/dates.js'
 
 function EventCard({ wedding, event, featured }) {
   const weekday = eventWeekday(wedding, event)
+  const [failed, setFailed] = useState(false)
+  const photo = event.image && !failed ? event.image : ''
   return (
     <article className={`event-card ${featured ? 'event-card-main' : ''}`} data-reveal>
-      <div className="event-arch">
-        <EventIcon kind={event.kind} />
+      <div className="event-photo">
+        {photo ? (
+          <>
+            <img src={photo} alt={`${event.name} celebration`} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+            <span className="event-chip"><EventIcon kind={event.kind} /></span>
+          </>
+        ) : (
+          <EventIcon kind={event.kind} />
+        )}
       </div>
       <div className="event-body">
         {featured && <p className="event-badge">The main celebration</p>}
