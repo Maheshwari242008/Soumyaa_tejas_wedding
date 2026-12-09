@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { FloralCluster } from './Florals.jsx'
+import SmartImg from './SmartImg.jsx'
 
 export default function StoryCarousel({ wedding }) {
   const slides = wedding.images.gallery.map((src, i) => ({ src, caption: wedding.captions?.[i] || '' }))
@@ -71,7 +72,7 @@ export default function StoryCarousel({ wedding }) {
                 {broken[s.src] ? (
                   <div className="slide-fallback" aria-hidden="true"><span>T</span><i>&amp;</i><span>S</span></div>
                 ) : (
-                  <img src={s.src} alt={d === 0 ? `${s.caption || 'Tejas and Soumya'} – photo ${k + 1} of ${n}` : ''} draggable="false" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBroken((b) => ({ ...b, [s.src]: true }))} />
+                  <SmartImg src={s.src} alt={d === 0 ? `${s.caption || 'Tejas and Soumya'} – photo ${k + 1} of ${n}` : ''} draggable="false" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" onFail={() => setBroken((b) => ({ ...b, [s.src]: true }))} />
                 )}
               </figure>
             )

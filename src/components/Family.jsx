@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Heart } from 'lucide-react'
+import SmartImg from './SmartImg.jsx'
 
 function FamilyCard({ role, person }) {
   const [failed, setFailed] = useState(false)
@@ -8,7 +9,7 @@ function FamilyCard({ role, person }) {
     <article className={`family-card ${photo ? 'has-photo' : ''}`}>
       {photo && (
         <div className="family-photo">
-          <img src={photo} alt={`${person.name}’s parents, ${person.parents}`} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+          <SmartImg src={photo} alt={`${person.name}’s parents, ${person.parents}`} loading="lazy" decoding="async" onFail={() => setFailed(true)} />
         </div>
       )}
       <p className="family-role">{role}</p>

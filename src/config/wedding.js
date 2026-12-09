@@ -12,11 +12,13 @@ export const wedding = {
 
   // time: text shown on the card. startTime: 24h "HH:MM", used only for the countdown/calendar.
   // Leave time/startTime empty for any function whose time is not confirmed.
+  // image: optional round photo for a function, e.g. '/images/events/haldi.jpg' (add the file to public/images/events/).
+  // Left empty, the card shows its illustrated 3D icon.
   events: [
-    { id: 'poshamma', name: 'Poshamma', day: 14, month: 2, kind: 'poshamma', image: '/images/events/poshamma.jpg', tagline: 'A traditional family function', time: '', period: '', startTime: '' },
-    { id: 'sangeet', name: 'Sangeet', day: 19, month: 2, kind: 'sangeet', image: '/images/events/sangeet.jpg', tagline: 'An evening of music and dance', time: '', period: '', startTime: '' },
-    { id: 'haldi', name: 'Haldi', day: 20, month: 2, kind: 'haldi', image: '/images/events/haldi.jpg', tagline: 'A ceremony of turmeric and blessings', time: '', period: 'Evening', startTime: '17:00' },
-    { id: 'wedding', name: 'Wedding', day: 22, month: 2, kind: 'wedding', image: '/images/events/wedding.jpg', tagline: 'The main wedding ceremony', time: '', period: '', startTime: '' }
+    { id: 'poshamma', name: 'Poshamma', day: 14, month: 2, kind: 'poshamma', image: '', tagline: 'A traditional family function', time: '', period: '', startTime: '' },
+    { id: 'sangeet', name: 'Sangeet', day: 19, month: 2, kind: 'sangeet', image: '', tagline: 'An evening of music and dance', time: '', period: '', startTime: '' },
+    { id: 'haldi', name: 'Haldi', day: 20, month: 2, kind: 'haldi', image: '', tagline: 'A ceremony of turmeric and blessings', time: '', period: 'Evening', startTime: '17:00' },
+    { id: 'wedding', name: 'Wedding', day: 22, month: 2, kind: 'wedding', image: '', tagline: 'The main wedding ceremony', time: '', period: '', startTime: '' }
   ],
   mainEventId: 'wedding',
   eventsNote: 'Timings for the remaining functions will be shared by the families.',

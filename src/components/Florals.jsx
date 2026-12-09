@@ -150,38 +150,4 @@ export function Emblem({ className = '' }) {
 }
 
 // Event icons (stroke style, inherit colour).
-export function EventIcon({ kind }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }
-  return (
-    <svg viewBox="0 0 64 64" className="event-icon" aria-hidden="true" focusable="false">
-      <g {...common}>
-        {kind === 'poshamma' && (<>
-          <path d="M22 28 C12 34 12 52 24 58 L40 58 C52 52 52 34 42 28" />
-          <path d="M24 28 h16" /><ellipse cx="32" cy="26" rx="9" ry="3" />
-          <circle cx="32" cy="17" r="5.5" />
-          <path d="M26 22 C18 20 14 14 14 9 C20 10 25 14 26 22Z" /><path d="M38 22 C46 20 50 14 50 9 C44 10 39 14 38 22Z" />
-          <path d="M22 40 C28 44 36 44 42 40" /><path d="M32 44 v6" />
-        </>)}
-        {kind === 'sangeet' && (<>
-          <path d="M14 30 C22 24 42 24 50 30 L50 38 C42 44 22 44 14 38Z" />
-          <ellipse cx="14" cy="34" rx="3.4" ry="5" /><ellipse cx="50" cy="34" rx="3.4" ry="5" />
-          <path d="M22 27 L26 41 M30 26 L34 42 M38 27 L42 41 M26 41 L30 26 M34 42 L38 27" strokeWidth="1.1" />
-          <path d="M44 14 v-8 l8 -2 v8" /><circle cx="42" cy="14" r="2.4" /><circle cx="50" cy="12" r="2.4" />
-          <path d="M18 54 q14 4 28 0" />
-        </>)}
-        {kind === 'haldi' && (<>
-          <path d="M10 36 h44 C54 50 44 58 32 58 S10 50 10 36Z" />
-          <path d="M16 36 C16 24 48 24 48 36" />
-          <path d="M24 30 C28 26 36 26 40 30" strokeWidth="1.1" />
-          <circle cx="32" cy="14" r="3" /><circle cx="32" cy="8" r="2.2" /><circle cx="26" cy="12" r="2.2" /><circle cx="38" cy="12" r="2.2" /><circle cx="28" cy="18" r="2.2" /><circle cx="36" cy="18" r="2.2" />
-          <path d="M44 22 C50 20 54 16 55 11 C49 12 45 16 44 22Z" />
-        </>)}
-        {kind === 'wedding' && (<>
-          <path d="M8 24 L32 7 L56 24Z" /><path d="M14 24 v32 M50 24 v32 M24 24 v32 M40 24 v32" />
-          <path d="M6 56 h52" /><path d="M14 30 q5 6 10 0 q8 6 16 0 q5 6 10 0" />
-          <path d="M32 50 C24 44 24 38 28 38 C30 38 32 40 32 42 C32 40 34 38 36 38 C40 38 40 44 32 50Z" />
-        </>)}
-      </g>
-    </svg>
-  )
-}
+export { default as EventIcon } from './Icons3D.jsx'

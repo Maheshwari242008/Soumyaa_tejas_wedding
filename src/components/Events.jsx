@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import SmartImg from './SmartImg.jsx'
 import { EventIcon } from './Florals.jsx'
 import { eventWeekday, monthName } from '../lib/dates.js'
 
@@ -6,16 +7,33 @@ function EventCard({ wedding, event, featured }) {
   const weekday = eventWeekday(wedding, event)
   const [failed, setFailed] = useState(false)
   const photo = event.image && !failed ? event.image : ''
+  const orb = useRef(null)
+  // Gentle 3D tilt that follows the finger / cursor over the card.
+  const tilt = (e) => {
+    const el = orb.current
+    if (!el) return
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    el.style.setProperty('--ry', `${(x * 26).toFixed(1)}deg`)
+    el.style.setProperty('--rx', `${(-y * 22).toFixed(1)}deg`)
+  }
+  const untilt = () => { orb.current?.style.setProperty('--ry', '0deg'); orb.current?.style.setProperty('--rx', '0deg') }
   return (
-    <article className={`event-card ${featured ? 'event-card-main' : ''}`} data-reveal>
-      <div className="event-photo">
+    <article className={`event-card ${featured ? 'event-card-main' : ''}`} data-reveal onPointerMove={tilt} onPointerLeave={untilt} onPointerUp={untilt}>
+      <div className={`event-photo ${photo ? '' : 'is-icon'}`} ref={orb}>
         {photo ? (
           <>
-            <img src={photo} alt={`${event.name} celebration`} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+            <SmartImg src={photo} alt={`${event.name} celebration`} loading="lazy" decoding="async" onFail={() => setFailed(true)} />
             <span className="event-chip"><EventIcon kind={event.kind} /></span>
           </>
         ) : (
-          <EventIcon kind={event.kind} />
+          <>
+            <span className="orb-ring" aria-hidden="true" />
+            <span className="orb-gloss" aria-hidden="true" />
+            <EventIcon kind={event.kind} />
+            <i className="spark s1" aria-hidden="true" /><i className="spark s2" aria-hidden="true" /><i className="spark s3" aria-hidden="true" />
+          </>
         )}
       </div>
       <div className="event-body">

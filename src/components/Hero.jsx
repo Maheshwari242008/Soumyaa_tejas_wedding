@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SmartImg from './SmartImg.jsx'
 import { ArrowDown, MapPin } from 'lucide-react'
 import { FloralCluster, Lotus, MarigoldGarland } from './Florals.jsx'
 import { eventLabel, eventWeekday, mainEvent, monthName } from '../lib/dates.js'
@@ -43,7 +44,7 @@ export default function Hero({ wedding, goTo }) {
             <span className="arch-line arch-line-inner" aria-hidden="true" />
             <div className="hero-arch-fill">
               {photo ? (
-                <img className="hero-photo" src={photo} alt={`${wedding.groom.name} and ${wedding.bride.name}`} decoding="async" onError={() => setPhotoFailed(true)} />
+                <SmartImg className="hero-photo" src={photo} alt={`${wedding.groom.name} and ${wedding.bride.name}`} decoding="async" fetchPriority="high" onFail={() => setPhotoFailed(true)} />
               ) : (
                 <>
                   <span className="hero-sun" />

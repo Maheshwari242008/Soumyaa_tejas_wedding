@@ -22,6 +22,18 @@ export default function App() {
   const [opened, setOpened] = useState(false)
   const [menu, setMenu] = useState(false)
 
+  // Download every photo while the guest is still on the envelope, so nothing pops in late
+  // (or fails) once the invitation opens. Each image is retried a few times.
+  useEffect(() => {
+    const urls = [wedding.images.hero, ...wedding.images.gallery, wedding.bride.photo, wedding.groom.photo].filter(Boolean)
+    const load = (src, n = 0) => {
+      const im = new Image()
+      im.onerror = () => { if (n < 3) setTimeout(() => load(src, n + 1), 700 * (n + 1)) }
+      im.src = src
+    }
+    urls.forEach((u) => load(u))
+  }, [])
+
   // Keep the page still while the cover is showing.
   useEffect(() => {
     document.body.classList.toggle('is-locked', !opened)
